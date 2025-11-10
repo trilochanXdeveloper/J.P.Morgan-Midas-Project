@@ -1,0 +1,48 @@
+# --- KAFKA Topic ---
+general.kafka-topic: test-topic
+
+spring:
+  kafka:
+# --- CONSUMER ---
+    consumer:
+      bootstrap-servers: ${spring.embedded.kafka.brokers:localhost:9092}  # This line connects to the test's server OR local 9092
+      group-id: my-group
+      auto-offset-reset: earliest
+
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer # This tells the consumer how to read the Transaction object
+      properties:
+        spring.json.trusted.packages: "com.jpmc.midascore.foundation"
+
+# --- PRODUCER ---
+    producer:
+      # This tells the producer how to send the Transaction object
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+# --- H2 db settings ---
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+
+# --- JPA settings ---
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.H2Dialect
+    defer-datasource-initialization: true
+    show-sql: true
+    properties:
+      hibernate:
+       format_sql: true
+
+# --- Logging settings ---
+logging:
+  level:
+    root: INFO
+    com.jpmc.midascore: INFO

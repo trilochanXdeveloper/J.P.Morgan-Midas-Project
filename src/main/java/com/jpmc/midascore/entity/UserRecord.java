@@ -1,46 +1,26 @@
 package com.jpmc.midascore.entity;
 
 import jakarta.persistence.*;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.NonNull;
+import lombok.RequiredArgsConstructor;
 
 @Entity
+@Data
+@NoArgsConstructor
+@RequiredArgsConstructor
 public class UserRecord {
 
     @Id
-    @GeneratedValue()
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
 
     @Column(nullable = false)
+    @NonNull
     private String name;
 
     @Column(nullable = false)
-    private float balance;
-
-    protected UserRecord() {
-    }
-
-    public UserRecord(String name, float balance) {
-        this.name = name;
-        this.balance = balance;
-    }
-
-    @Override
-    public String toString() {
-        return String.format("User[id=%d, name='%s', balance='%f'", id, name, balance);
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public float getBalance() {
-        return balance;
-    }
-
-    public void setBalance(float balance) {
-        this.balance = balance;
-    }
+    @NonNull
+    private Float balance;
 }
