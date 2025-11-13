@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Balance {
+
     private float amount;
 
     public Balance() {
@@ -25,4 +26,5 @@ public class Balance {
     public String toString() {
         return "Balance {amount=" + amount + "}";
     }
+
 }

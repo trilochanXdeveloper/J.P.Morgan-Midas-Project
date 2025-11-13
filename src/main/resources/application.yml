@@ -1,6 +1,13 @@
 # --- KAFKA Topic ---
 general.kafka-topic: test-topic
 
+incentive:
+  api:
+    url: ${INCENTIVE_API_URL:http://localhost:8080/incentive}
+
+server:
+  port: 33400
+
 spring:
   kafka:
 # --- CONSUMER ---
@@ -19,30 +26,48 @@ spring:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
 
-# --- H2 db settings ---
-  h2:
-    console:
-      enabled: true
-      path: /h2-console
+# --- MySQL db settings ---
   datasource:
-    url: jdbc:h2:mem:testdb
-    driverClassName: org.h2.Driver
-    username: sa
-    password:
-
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/project_midas
+    username: root
+    password: Trilochan@2001
 # --- JPA settings ---
   jpa:
     hibernate:
-      ddl-auto: update
-    database-platform: org.hibernate.dialect.H2Dialect
-    defer-datasource-initialization: true
+      ddl-auto: update     # or 'create', 'validate', 'none' as needed
     show-sql: true
     properties:
       hibernate:
-       format_sql: true
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQL8Dialect
+
+## --- H2 db settings ---
+#  h2:
+#    console:
+#      enabled: true
+#      path: /h2-console
+#  datasource:
+#    url: jdbc:h2:mem:testdb
+#    driverClassName: org.h2.Driver
+#    username: sa
+#    password:
+## --- JPA settings ---
+#  jpa:
+#    hibernate:
+#      ddl-auto: update
+#    database-platform: org.hibernate.dialect.H2Dialect
+#    defer-datasource-initialization: true
+#    show-sql: true
+#    properties:
+#      hibernate:
+#       format_sql: true
 
 # --- Logging settings ---
 logging:
   level:
     root: INFO
     com.jpmc.midascore: INFO
+    com.jpmc.midascore.service: DEBUG
+
+

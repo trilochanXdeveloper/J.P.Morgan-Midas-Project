@@ -6,6 +6,8 @@ import lombok.NoArgsConstructor;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Data
 @RequiredArgsConstructor
@@ -28,4 +30,9 @@ public class TransactionRecord {
 
     @NonNull
     private Float amount;
+
+    @NonNull
+    private float incentive;
+
+    private LocalDateTime timestamp;
 }
