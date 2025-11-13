@@ -38,7 +38,7 @@ public class TransactionService {
         this.restTemplate = restTemplate;
     }
 
-    @Transactional(isolation = Isolation.SERIALIZABLE)
+    @Transactional
     public void process(Transaction transaction) {
         LOG.info("Processing transaction: {}", transaction);
 
